@@ -68,5 +68,19 @@ Ability to lay back a groove, for example on a snare or bass track, and to add r
 
 Ability to reverse, flip, or step patterns using a given scale or pattern. Automatic diatonic harmonizing, voice leading, and other harmonic techniques.
 
-
 ## Hardware and Software Considerations
+
+One of the main goals with Midi Conductor is to make a standalone hardware device. A lot of the work for the product will be on the software side, but there should nonetheless be a standalone hardware interface. The hardware interface could exist as a desktop unit and/or a Eurorack module.
+
+### Software Integration
+
+At some point, Midi Conductor should also get software integration so that you can plug it into a computer and work with it. Some functionality that would be useful would include:
+
+- Ability to upload MIDI files to the hardware
+- Manage songs, settings, and files on the device via the computer
+- A dedicated MIDI editor (like a DAW) that can be used with the device
+- A virtual version of the device that can be used to control the hardware device directly
+
+### Considerations for Version 1
+
+The focus for version 1 should be on the hardware device. A user should not need a PC to user the device, it should be a useful and fully functional device in standalone format. The most useful and important software integration feature for version 1 should be the ability to export and import MIDI files. This could be over a direct PC-to-device connection or it could be through something like an SD card or USB drive.

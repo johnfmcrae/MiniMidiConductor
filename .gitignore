@@ -63,3 +63,5 @@ MiniMidiConductor.code-workspace
 
 # VS Code
 /.vscode
+
+*/.DS_Store

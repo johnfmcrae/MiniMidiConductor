@@ -1,0 +1,49 @@
+# Milestone 1 Initial Notes
+
+Main areas of code:
+
+- recording and playback: includes data container
+- UI
+- clock and sync
+- time control
+
+To look into:
+
+How to run a MIDI clock, handle MIDI time
+
+For example, here's how I am running the MIDI output test:
+
+```cpp
+for (auto i = 0; i < 8; i++)
+{
+    // Note on: channel 1, middle C (60), velocity 100
+    out.send_message(0x90, 60, 100);
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    // Note off
+    out.send_message(0x80, 60, 0);
+}
+```
+
+There's an event, then a sleep, then an event.
+
+So what I will need is a system that represents notes with time. Let's say I record a monophonic line,
+
+```
+Note:           C4  rest D4  rest
+Duration (ms):  100 100  200 100
+```
+
+Assumption: any note is unique. A note cannot be on twice at any given instant, it should collapse to being on once. But in the polyphonic case, different notes can be on at a given time.
+
+Any note can be thought of using a timing diagram as well:
+
+```
+C4  ___|¯¯¯¯¯|____|¯¯|___
+C#4 _____________________ 
+D4  ___|¯¯¯¯¯|____|¯¯|___
+etc.
+```
+
+How will playback work in practice? I imagine there will have to be some base internal clock. Then, on each clock tick, do we check the list of notes to see if there is a rising or falling edge? But what will that look like, a big loop where I check at every point for timing edges? That seems inefficient, but there must have to be some way of keeping track of time while the app is running?
+
+What are other software systems that need to do this type of clock synchronization and timing? What is the standard way to handle this in software? How is this usually done in C++ and what resources should I look at?

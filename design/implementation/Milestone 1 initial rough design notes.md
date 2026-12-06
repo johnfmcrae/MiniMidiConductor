@@ -47,3 +47,15 @@ etc.
 How will playback work in practice? I imagine there will have to be some base internal clock. Then, on each clock tick, do we check the list of notes to see if there is a rising or falling edge? But what will that look like, a big loop where I check at every point for timing edges? That seems inefficient, but there must have to be some way of keeping track of time while the app is running?
 
 What are other software systems that need to do this type of clock synchronization and timing? What is the standard way to handle this in software? How is this usually done in C++ and what resources should I look at?
+
+Some thoughts from Claude:
+
+- The standard approach is an event list plus a scheduler.
+- Playback = "sleep until the next event."
+- Hand off to the system scheduler where you can.
+- Keep threads separate. [Meaning timing should be on its own thread]
+
+
+## References
+
+https://gameprogrammingpatterns.com/event-queue.html

@@ -55,6 +55,28 @@ Some thoughts from Claude:
 - Hand off to the system scheduler where you can.
 - Keep threads separate. [Meaning timing should be on its own thread]
 
+## Back to Architecture
+
+Now that I've done some digging on the clock and playback code, I anticipate breaking the architecture down into something like
+
+- Message event list handler: involves the midi message struct(s), loading, and sorting messages
+- Message scheduler: the core clock source that runs the internal clock, receives the list of midi messages, and runs the messages based on timing
+- Device interface layer: handles the device and sends things like real time events for start, stop, continue, as well as sends things like `send_message` and receive message commands
+- UI layer: more details to come here
+
+Version 2:
+
+- Message event list handler
+- Message playback scheduler (move transport events into this layer)
+- Message recorder
+- Device interface/wrapper
+- UI
+
+Also consider threading:
+
+1. Playback thread (time-critical)
+2. Input callback thread (need to look into this on the libre midi side)
+3. UI thread
 
 ## References
 

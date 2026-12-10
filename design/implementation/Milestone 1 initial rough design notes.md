@@ -81,3 +81,59 @@ Also consider threading:
 ## References
 
 https://gameprogrammingpatterns.com/event-queue.html
+
+## Components
+
+```
+            +-------------------+
+            |        UI         |   CLI or GUI
+            +---------+---------+
+                      | commands / state snapshots
+            +---------v---------+
+            |    Controller     |   state machine: Idle / Recording / Playing
+            +--+------+------+--+
+               |      |      |
+   +-----------v-+ +--v----------+ +-v-------------+
+   |  Recorder   | |  Sequence   | | Transport &   |
+   |             | |  + History  | | Clock         |
+   +------+------+ +-------------+ +-------+-------+
+          ^                                |
+          | events in              events / clock / start-stop out
+   +------+--------------------------------v-------+
+   |         MidiPort interface (our own)          |
+   +-----------------------+-----------------------+
+                           |
+                 libremidi backend (now)
+                 Teensy backend (later)
+```
+
+Design patterns and concepts to review:
+
+- Callbacks
+- Threading in C++
+- Memento pattern (for undo)
+- Command pattern
+- State machine
+- Possibly factory (idk)
+- Also need dependency inversion somewhere around the MIDI port interface
+
+
+## Rough build order
+
+1. Event type + `MidiPort` interface + libremidi backend (list, open, echo input)
+   - Review dependency inversion for device interface
+2. Sequence + Recorder (record, print summary)
+3. Transport & Clock (play back, BPM, Start/Stop/clock out)
+4. Add mode + undo/redo
+5. UI polish, device selection, hotplug
+6. Packaging and demo
+
+V2
+
+1. Event types, MIDI interface, basic playback of a hard-coded file
+2. Playback class
+3. Clock
+4. Recorder
+5. Transport and state machine
+6. Undo/redo
+7. UI improvements

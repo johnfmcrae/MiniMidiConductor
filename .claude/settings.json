@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(/src/**)",
+      "Edit(/include/**)",
+      "Edit(/test/**)",
+      "Edit(/tests/**)",
+      "Edit(/**/*.c)",
+      "Edit(/**/*.cc)",
+      "Edit(/**/*.cpp)",
+      "Edit(/**/*.cxx)",
+      "Edit(/**/*.h)",
+      "Edit(/**/*.hh)",
+      "Edit(/**/*.hpp)",
+      "Edit(/**/*.hxx)",
+      "Edit(/**/*.ipp)",
+      "Edit(/**/*.inl)",
+      "Edit(/**/*.tpp)",
+      "Edit(/**/*.ixx)",
+      "Edit(/**/*.cppm)",
+      "Edit(/**/*.m)",
+      "Edit(/**/*.mm)",
+      "Edit(/**/*.ino)",
+      "Edit(/**/*.s)",
+      "Edit(/**/*.S)",
+      "Edit(/**/*.py)",
+      "Edit(/**/*.sh)"
+    ],
+    "ask": [
+      "Edit(/**/CMakeLists.txt)",
+      "Edit(/**/*.cmake)",
+      "Edit(/**/CMakePresets.json)"
+    ]
+  }
+}

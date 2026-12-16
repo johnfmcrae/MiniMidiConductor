@@ -137,3 +137,12 @@ V2
 5. Transport and state machine
 6. Undo/redo
 7. UI improvements
+
+## Step 1 Plans
+
+For this, I want:
+
+- Hard code a MIDI message
+- Play it on a MIDI device, e.g. the Digitakt
+
+But the message should go through a MIDI interface layer first

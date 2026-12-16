@@ -1,8 +1,6 @@
-#include <libremidi/libremidi.hpp>
-#include "mainMenu.hpp"
-#include <iostream>
+#include "user-interface/MidiConductorCLI.h"
 
 int main() {
-    mainMenu();
+    MidiConductorCLI();
     return 0;
 }

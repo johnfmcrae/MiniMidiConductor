@@ -20,5 +20,8 @@ FetchContent_MakeAvailable(libremidi)
 add_executable(minimidi src/main.cpp
         src/structs/MidiEvent.h
         src/user-interface/MidiConductorCLI.cpp
-        src/user-interface/MidiConductorCLI.h)
+        src/user-interface/MidiConductorCLI.h
+        src/headers/MidiConductorHardwareTests.h
+        src/headers/MidiConductorDeviceInterface.h
+        src/MidiConductorDeviceInterface.cpp)
 target_link_libraries(minimidi PRIVATE libremidi)

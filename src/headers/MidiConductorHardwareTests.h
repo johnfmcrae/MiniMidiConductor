@@ -1,0 +1,12 @@
+//
+// Created by John McRae on 2026-12-17.
+//
+
+#ifndef MINIMIDICONDUCTOR_MIDICONDUCTORHARDWARETESTS_H
+#define MINIMIDICONDUCTOR_MIDICONDUCTORHARDWARETESTS_H
+
+#endif //MINIMIDICONDUCTOR_MIDICONDUCTORHARDWARETESTS_H
+
+void PlayLoopOnDefaultPort() {
+    std::cout << "PlayLoopOnDefaultPort" << std::endl;
+}

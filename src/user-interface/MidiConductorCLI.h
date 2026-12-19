@@ -8,5 +8,8 @@
 #endif //MINIMIDICONDUCTOR_MIDICONDUCTORCLI_H
 
 void MidiConductorCLIMainPage();
+void MidiConductorCLITests();
+
 void MidiConductorCLI();
+void MidiConductorTestsMenu();
 

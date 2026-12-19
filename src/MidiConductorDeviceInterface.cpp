@@ -3,6 +3,7 @@
 //
 
 #include "headers/MidiConductorDeviceInterface.h"
+#include <iostream>
 
 MidiConductorDeviceInterface::MidiConductorDeviceInterface() {
     DeviceName = "NO DEVICE";
@@ -13,15 +14,20 @@ MidiConductorDeviceInterface::MidiConductorDeviceInterface() {
 void MidiConductorDeviceInterface::ConnectToDefaultPort() {
     libremidiOutputPort = libremidi::midi1::out_default_port();
     if (!libremidiOutputPort)
-        std::cout << "No default MIDI output port found\n";
+        std::cerr << "No default MIDI output port found\n";
 
     libremidiInputPort  = libremidi::midi1::in_default_port();
     if (!libremidiInputPort)
-        std::cout << "No default MIDI input port found\n";
+        std::cerr << "No default MIDI input port found\n";
 
     DeviceName = libremidiOutputPort->device_name;
     PortName = libremidiInputPort->port_name;
     deviceID = std::hash<std::string>{}(DeviceName + PortName);
+
+    midiOut.open_port(*libremidiOutputPort);
+    if (!midiOut.is_port_open()) {
+        std::cerr << "Failed to open port\n";
+    }
 }
 
 std::string MidiConductorDeviceInterface::GetDeviceName() {
@@ -30,4 +36,8 @@ std::string MidiConductorDeviceInterface::GetDeviceName() {
 
 std::string MidiConductorDeviceInterface::GetPortName() {
     return PortName;
+}
+
+void MidiConductorDeviceInterface::sendMessage(std::array<int, 3> noteBytes) {
+    midiOut.send_message(noteBytes[0], noteBytes[1], noteBytes[2]);
 }

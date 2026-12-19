@@ -8,8 +8,8 @@
 #endif //MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
 
 #include <libremidi/libremidi.hpp>
-#include <iostream>
 #include <optional>
+#include "../structs/MidiEvent.h"
 
 #include <string>
 
@@ -22,12 +22,14 @@ private:
     std::size_t deviceID;
     std::optional<libremidi::output_port> libremidiOutputPort;
     std::optional<libremidi::input_port>  libremidiInputPort;
+    libremidi::midi_out midiOut;
 
 public:
     MidiConductorDeviceInterface();
     void ConnectToDefaultPort();
     std::string GetDeviceName();
     std::string GetPortName();
+    void sendMessage(std::array<int, 3> noteBytes);
     // get available devices
     // get available ports
     // set device

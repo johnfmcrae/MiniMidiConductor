@@ -23,5 +23,7 @@ add_executable(minimidi src/main.cpp
         src/user-interface/MidiConductorCLI.h
         src/headers/MidiConductorHardwareTests.h
         src/headers/MidiConductorDeviceInterface.h
-        src/MidiConductorDeviceInterface.cpp)
+        src/MidiConductorDeviceInterface.cpp
+        src/headers/MidiSequenceHandler.h
+        src/MidiSequenceHandler.cpp)
 target_link_libraries(minimidi PRIVATE libremidi)

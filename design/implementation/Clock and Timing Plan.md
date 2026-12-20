@@ -116,3 +116,59 @@ As mentioned above, we use `<=` instead of `==` to handle cases where an input t
 onTick(97):  next=2  96 <= 97 yes -> Off C, Off E, On G (1 tick late)
                      192 <= 97 no -> return
 ```
+
+## Time Handling
+
+Recall the main note event function:
+
+```cpp
+size_t next = 0;
+void onTick(uint32_t now) {
+    while (next < events.size() && events[next].tick <= now) {
+        out.send_message(events[next].noteBytes);
+        ++next;
+    }
+}
+```
+
+This requires the current time, `now`. Time here is in terms of ticks or pulses. Remember the MIDI definitions:
+
+| Term | Definition |
+|---|---|
+| PPQN | Pulse per quarter note |
+| MIDI Clock | synchronization clock, runs at a rate of 24 per quarter note (PPQN) |
+| beat | 6 MIDI Clocks |
+| song position pointer | the number of MIDI beats elapsed since the start of the song |
+| internal clock | time-base used internal to the system, typically 96 pulses per quarter note, or 4 pulses per MIDI clock |
+
+So the `now` time should be in terms of a tick or clock pulse (N.B. from now on I'm going to say "clock pulse"). We'll need to get the real current time then convert it to a pulse. Should do the time handling in another class
+
+## MIDI Clock Class
+
+members
+
+- BPM
+
+methods
+
+- get current pulse
+- set BPM
+- get BPM
+
+## Playback Class
+
+name ideas
+
+- sequencer
+- playback
+
+members
+
+- midi device interface
+- current time (in terms of ticks)
+- possibly some clock settings
+
+- init
+- play sequence
+  - Receives vector of events
+  - Plays using the device interface

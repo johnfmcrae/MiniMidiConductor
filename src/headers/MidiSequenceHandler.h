@@ -10,13 +10,19 @@
 #include "./MidiConductorDeviceInterface.h"
 #include "../structs/MidiEvent.h"
 #include <vector>
+#include <chrono>
 
 class MidiClock {
 private:
-    int ClockBPM;
+    const uint16_t PULSE_PER_QUARTER_NOTE = 96;
+    const uint16_t MILLISECONDS_PER_MINUTE = 60000;
+    double millisecondsPerPulse;
+    std::chrono::milliseconds absoluteStartTime_ms;
+    float ClockBPM;
 
 public:
-    MidiClock();
+    MidiClock(float BPM);
+    void startClock();
     int GetCurrentClockPulse();
 };
 

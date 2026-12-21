@@ -143,15 +143,41 @@ This requires the current time, `now`. Time here is in terms of ticks or pulses.
 
 So the `now` time should be in terms of a tick or clock pulse (N.B. from now on I'm going to say "clock pulse"). We'll need to get the real current time then convert it to a pulse. Should do the time handling in another class
 
+120 BPM, beat duration = 60 / BPM = 0.5 sec = 500 ms
+1 pulse = 500 / 96 = 5.20833
+1 pulse = (60 * 1000) / (BPM * PPQN)  -> ms / (BPM * PPQN)
+1 pulse = mspm / (BPM * PPQN)
+
+Pulses since start (v2)
+
+- now = current time - time at start (ms)
+- pulses = now (ms) / conversion (ms/pulse)
+
+Check: 
+
+- 96 PPQN
+- 1 quarter note
+- 120 BPM
+- Expected pulses for 1 quarter note = 96
+- Expected duration for 1 quarter note = 500 ms
+- Input: 500, output: 96
+- ms/pulse = 500 / 96 = 5.20833
+- pulses in one beat = 500/5.20833 = 96
+- duration for 1 quarter note = 60000 / 120 = 500
+- ms/pulse = (60000 / 120) / 96 = 60000 / (BPM * PPQN)
+
 ## MIDI Clock Class
 
 members
 
 - BPM
+- Start time (absolute)
+- Time since start (relative)
+- Pulses since start (relative)
 
 methods
 
-- get current pulse
+- get pulse since start
 - set BPM
 - get BPM
 

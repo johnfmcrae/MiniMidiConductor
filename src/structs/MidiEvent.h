@@ -5,6 +5,6 @@
 #include <array>
 
 struct MidiEvent {
-    int tick;
+    int pulse;
     std::array<int, 3> noteBytes;
 };

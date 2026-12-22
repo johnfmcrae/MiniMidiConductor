@@ -5,13 +5,12 @@
 #ifndef MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
 #define MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
 
-#endif //MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
-
+#include "../structs/MidiEvent.h"
 #include <libremidi/libremidi.hpp>
 #include <optional>
-#include "../structs/MidiEvent.h"
-
 #include <string>
+
+#endif //MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
 
 class MidiConductorDeviceInterface {
 public:

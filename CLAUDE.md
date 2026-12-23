@@ -22,6 +22,12 @@ Fine to show in chat: quotes from existing code, library or standard-library sig
 
 Reading any file, building, and running the app or tests are all fine.
 
+## Stay on topic
+
+- When the user asks about a specific topic, bug, or piece of code, answer that and only that. Don't add unrelated findings, "still open" lists, cleanup suggestions, or reminders of earlier issues.
+- Broader feedback on the code belongs in a code review. Give it only when the user asks for a review.
+- If something unrelated is serious enough that it will block the current task (for example, a build error), mention it in one line. Otherwise, leave it out.
+
 ## Files Claude may edit
 
 - `CLAUDE.md` and `.claude/`: agent instructions and settings, when asked.

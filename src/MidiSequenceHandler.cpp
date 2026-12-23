@@ -6,42 +6,31 @@
 #include <ctime>
 
 using namespace std::chrono;
+using namespace std::chrono_literals;
 
 MidiClock::MidiClock(float BPM) : ClockBPM(BPM) {
-    millisecondsPerPulse = MILLISECONDS_PER_MINUTE / (BPM * PULSE_PER_QUARTER_NOTE);
+    millisecondsPerPulse = 1min / (BPM * PULSE_PER_QUARTER_NOTE);
     StartClock();
 }
 
 void MidiClock::SetBPM(float BPM) {
     ClockBPM = BPM;
+    millisecondsPerPulse = 1min / (BPM * PULSE_PER_QUARTER_NOTE);
 }
 
 void MidiClock::StartClock() {
-    const auto now = steady_clock::now();
-    absoluteStartTime_ms = time_point_cast<milliseconds>(now).time_since_epoch();
-    currentClockPulse = GetCurrentClockPulse();
+    absoluteStartTime = steady_clock::now();
+    currentClockPulse = 0;
 }
 
-int MidiClock::GetCurrentClockPulse() {
-    const auto now = steady_clock::now();
-    auto now_ms = time_point_cast<milliseconds>(now).time_since_epoch();
-    auto durationSinceStart = (now_ms - absoluteStartTime_ms).count();
-    return(static_cast<int>(durationSinceStart) / millisecondsPerPulse);
-}
-
-int MidiClock::GetNextClockPulse() {
-    int nextClockPulse = GetCurrentClockPulse();
-    while (nextClockPulse <= currentClockPulse) {
-        nextClockPulse = GetCurrentClockPulse();
-    }
-    currentClockPulse = nextClockPulse;
+int MidiClock::GetCurrentClockPulse() const {
     return currentClockPulse;
 }
 
-int MidiClock::WaitForNextClockPulse() {
-    std::this_thread::sleep_for(milliseconds(static_cast<long>(millisecondsPerPulse)));
-    currentClockPulse = GetCurrentClockPulse();
-    return currentClockPulse;
+void MidiClock::WaitForNextClockPulse() {
+    currentClockPulse++;
+    auto waitTimePoint = absoluteStartTime + (millisecondsPerPulse * currentClockPulse);
+    std::this_thread::sleep_until(waitTimePoint);
 }
 
 SequencePlaybackHandler::SequencePlaybackHandler() {
@@ -58,11 +47,12 @@ void SequencePlaybackHandler::PlayCurrentSequence(std::vector<MidiEvent> midiPla
         return;
 
     midiClock->StartClock();
-    int currentClockPulse = 0;
+    int currentSequencerClockPulse = 0;
 
     for (auto currentEvent : midiPlaybackEvents) {
-        while (currentEvent.pulse > currentClockPulse) {
-            currentClockPulse = midiClock->WaitForNextClockPulse();
+        while (currentEvent.pulse > currentSequencerClockPulse) {
+            midiClock->WaitForNextClockPulse();
+            currentSequencerClockPulse = midiClock->GetCurrentClockPulse();
         }
         playbackDevice.sendMessage(currentEvent.noteBytes);
     }

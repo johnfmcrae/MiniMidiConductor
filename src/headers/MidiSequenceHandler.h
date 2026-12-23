@@ -1,23 +1,18 @@
 //
 // Created by John McRae on 2026-12-20.
 //
-
-#ifndef MINIMIDICONDUCTOR_MIDISEQUENCEHANDLER_H
-#define MINIMIDICONDUCTOR_MIDISEQUENCEHANDLER_H
+#pragma once
 
 #include "./MidiConductorDeviceInterface.h"
 #include "../structs/MidiEvent.h"
 #include <vector>
 #include <chrono>
 
-#endif //MINIMIDICONDUCTOR_MIDISEQUENCEHANDLER_H
-
 class MidiClock {
 private:
     const uint16_t PULSE_PER_QUARTER_NOTE = 96;
-    const uint16_t MILLISECONDS_PER_MINUTE = 60000;
-    double millisecondsPerPulse;
-    std::chrono::milliseconds absoluteStartTime_ms;
+    std::chrono::duration<double, std::milli> millisecondsPerPulse;
+    std::chrono::time_point<std::chrono::steady_clock> absoluteStartTime;
     int currentClockPulse;
     float ClockBPM;
 
@@ -25,9 +20,8 @@ public:
     MidiClock(float BPM);
     void SetBPM(float BPM);
     void StartClock();
-    int GetCurrentClockPulse();
-    int WaitForNextClockPulse();
-    int GetNextClockPulse();
+    int GetCurrentClockPulse() const;
+    void WaitForNextClockPulse();
 };
 
 class SequencePlaybackHandler {

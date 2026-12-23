@@ -2,15 +2,12 @@
 // Created by John McRae on 2026-12-17.
 //
 
-#ifndef MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
-#define MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
+#pragma once
 
 #include "../structs/MidiEvent.h"
 #include <libremidi/libremidi.hpp>
 #include <optional>
 #include <string>
-
-#endif //MINIMIDICONDUCTOR_MIDICONDUCTORDEVICEINTERFACE_H
 
 class MidiConductorDeviceInterface {
 public:

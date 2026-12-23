@@ -50,7 +50,10 @@ void MidiConductorCLITests() {
             switch (stoi(userInput))
             {
                 case 1:
-                    PlayLoopOnDefaultPort();
+                    TestDeviceInterfaceOnDefaultPort();
+                    break;
+                case 2:
+                    TestSequenceHandlerWithConstantLoop();
                     break;
                 default:
                     break;
@@ -73,7 +76,8 @@ void MidiConductorCLIMainPage() {
 
 void MidiConductorTestsMenu() {
     cout << "-- Main Menu --\n";
-    cout << "1. Run Single Loop Output Test\n";
+    cout << "1. Run TestDeviceInterfaceOnDefaultPort\n";
+    cout << "2. Run TestSequenceHandlerWithConstantLoop\n";
     cout << endl;
     cout << "[x] exit\n";
     cout << endl;

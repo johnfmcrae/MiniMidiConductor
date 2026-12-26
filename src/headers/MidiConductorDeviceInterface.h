@@ -8,6 +8,7 @@
 #include <libremidi/libremidi.hpp>
 #include <optional>
 #include <string>
+#include <functional>
 
 class MidiConductorDeviceInterface {
 public:
@@ -19,6 +20,7 @@ private:
     std::optional<libremidi::output_port> libremidiOutputPort;
     std::optional<libremidi::input_port>  libremidiInputPort;
     libremidi::midi_out midiOut;
+    std::optional<libremidi::midi_in> midiIn;
 
 public:
     MidiConductorDeviceInterface();
@@ -26,6 +28,7 @@ public:
     std::string GetDeviceName();
     std::string GetPortName();
     void sendMessage(std::array<int, 3> noteBytes);
+    void StartNoteListening(std::function<void(std::array<int, 3>)> noteEventCallback);
     // get available devices
     // get available ports
     // set device

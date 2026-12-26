@@ -4,6 +4,7 @@
 
 #include "headers/MidiConductorDeviceInterface.h"
 #include <iostream>
+#include <memory>
 
 MidiConductorDeviceInterface::MidiConductorDeviceInterface() {
     DeviceName = "NO DEVICE";
@@ -40,4 +41,8 @@ std::string MidiConductorDeviceInterface::GetPortName() {
 
 void MidiConductorDeviceInterface::sendMessage(std::array<int, 3> noteBytes) {
     midiOut.send_message(noteBytes[0], noteBytes[1], noteBytes[2]);
+}
+
+void MidiConductorDeviceInterface::StartNoteListening(std::function<void(std::array<int, 3>)> noteEventCallback) {
+
 }

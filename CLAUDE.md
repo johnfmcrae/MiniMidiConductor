@@ -28,6 +28,11 @@ Reading any file, building, and running the app or tests are all fine.
 - Broader feedback on the code belongs in a code review. Give it only when the user asks for a review.
 - If something unrelated is serious enough that it will block the current task (for example, a build error), mention it in one line. Otherwise, leave it out.
 
+## Mark AI-generated docs
+
+- Every document Claude writes (tutorials, guides, references, notes) must say near the top that it is AI-generated. Put the line `**This is an AI-generated document**` directly under the title.
+- This applies to new docs, and to existing Claude-written docs when Claude edits them.
+
 ## Files Claude may edit
 
 - `CLAUDE.md` and `.claude/`: agent instructions and settings, when asked.

@@ -17,7 +17,7 @@ private:
     float ClockBPM;
 
 public:
-    MidiClock(float BPM);
+    MidiClock();
     void SetBPM(float BPM);
     void StartClock();
     int GetCurrentClockPulse() const;
@@ -26,11 +26,25 @@ public:
 
 class SequencePlaybackHandler {
 private:
-    MidiClock *midiClock;
+    MidiClock midiClock;
     MidiConductorDeviceInterface playbackDevice;
 
 public:
     SequencePlaybackHandler();
     void SetBPM(float BPM);
     void PlayCurrentSequence(std::vector<MidiEvent> midiPlaybackEvents);
+};
+
+class RecordingHandler {
+private:
+    MidiClock midiClock;
+    MidiConductorDeviceInterface playbackDevice;
+    std::vector<MidiEvent> recordedEvents;
+    bool recordingActive = false;
+
+public:
+    RecordingHandler();
+    void StartRecording();
+    void StopRecording();
+    std::vector<MidiEvent> GetRecordedEvents();
 };

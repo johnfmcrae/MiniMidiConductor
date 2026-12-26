@@ -8,14 +8,15 @@
 using namespace std::chrono;
 using namespace std::chrono_literals;
 
-MidiClock::MidiClock(float BPM) : ClockBPM(BPM) {
-    millisecondsPerPulse = 1min / (BPM * PULSE_PER_QUARTER_NOTE);
+MidiClock::MidiClock() : ClockBPM() {
+    ClockBPM = 120;
+    millisecondsPerPulse = 1min / (ClockBPM * static_cast<float>((PULSE_PER_QUARTER_NOTE)));
     StartClock();
 }
 
 void MidiClock::SetBPM(float BPM) {
     ClockBPM = BPM;
-    millisecondsPerPulse = 1min / (BPM * PULSE_PER_QUARTER_NOTE);
+    millisecondsPerPulse = 1min / (BPM * static_cast<float>((PULSE_PER_QUARTER_NOTE)));
 }
 
 void MidiClock::StartClock() {
@@ -34,26 +35,38 @@ void MidiClock::WaitForNextClockPulse() {
 }
 
 SequencePlaybackHandler::SequencePlaybackHandler() {
-    midiClock = new MidiClock(120);
     playbackDevice.ConnectToDefaultPort();
 }
 
 void SequencePlaybackHandler::SetBPM(float BPM) {
-    midiClock->SetBPM(BPM);
+    midiClock.SetBPM(BPM);
 }
 
 void SequencePlaybackHandler::PlayCurrentSequence(std::vector<MidiEvent> midiPlaybackEvents) {
     if (midiPlaybackEvents.empty())
         return;
 
-    midiClock->StartClock();
+    midiClock.StartClock();
     int currentSequencerClockPulse = 0;
 
     for (auto currentEvent : midiPlaybackEvents) {
         while (currentEvent.pulse > currentSequencerClockPulse) {
-            midiClock->WaitForNextClockPulse();
-            currentSequencerClockPulse = midiClock->GetCurrentClockPulse();
+            midiClock.WaitForNextClockPulse();
+            currentSequencerClockPulse = midiClock.GetCurrentClockPulse();
         }
         playbackDevice.sendMessage(currentEvent.noteBytes);
     }
+}
+
+RecordingHandler::RecordingHandler() {
+    playbackDevice.ConnectToDefaultPort();
+}
+
+void RecordingHandler::StartRecording() {
+    recordingActive = true;
+    // start listening for events in device layer
+}
+
+void RecordingHandler::StopRecording() {
+    recordingActive = false;
 }

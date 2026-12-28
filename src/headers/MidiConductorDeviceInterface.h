@@ -24,11 +24,13 @@ private:
 
 public:
     MidiConductorDeviceInterface();
+    ~MidiConductorDeviceInterface();
     void ConnectToDefaultPort();
     std::string GetDeviceName();
     std::string GetPortName();
     void sendMessage(std::array<int, 3> noteBytes);
     void StartNoteListening(const std::function<void(std::array<int, 3>)>& noteEventCallback);
+    void StopNoteListening();
     // get available devices
     // get available ports
     // set device

@@ -68,7 +68,6 @@ RecordingHandler::RecordingHandler() {
 }
 
 void RecordingHandler::StartRecording() {
-    recordingActive = true;
     midiClock.StartClock();
     auto receiveNoteCallback = [this](std::array<int, 3> noteBytes) {
         ReceiveNoteEvent(noteBytes);
@@ -77,7 +76,7 @@ void RecordingHandler::StartRecording() {
 }
 
 void RecordingHandler::StopRecording() {
-    recordingActive = false;
+    playbackDevice.StopNoteListening();
 }
 
 void RecordingHandler::ReceiveNoteEvent(const std::array<int, 3> receivedNoteBytes) {

@@ -41,7 +41,6 @@ private:
     MidiClock midiClock;
     MidiConductorDeviceInterface playbackDevice;
     std::vector<MidiEvent> recordedEvents;
-    bool recordingActive = false;
 
 public:
     RecordingHandler();

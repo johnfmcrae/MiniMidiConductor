@@ -16,6 +16,10 @@ MidiConductorDeviceInterface::MidiConductorDeviceInterface() {
     midiIn.emplace(libremidi::input_configuration{ .on_message = defaultMidiInCallback });
 }
 
+MidiConductorDeviceInterface::~MidiConductorDeviceInterface() {
+    midiIn.reset();
+}
+
 void MidiConductorDeviceInterface::ConnectToDefaultPort() {
     libremidiOutputPort = libremidi::midi1::out_default_port();
     if (!libremidiOutputPort)
@@ -63,4 +67,9 @@ void MidiConductorDeviceInterface::StartNoteListening(const std::function<void(s
     };
     midiIn.emplace(libremidi::input_configuration{ .on_message = noteEventAdapterCallback });
     midiIn->open_port(*libremidiInputPort);
+}
+
+void MidiConductorDeviceInterface::StopNoteListening() {
+    if (midiIn.has_value())
+        midiIn->close_port();
 }

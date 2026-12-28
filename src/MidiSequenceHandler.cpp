@@ -24,7 +24,7 @@ void MidiClock::StartClock() {
     currentClockPulse = 0;
 }
 
-int MidiClock::GetCurrentClockPulse() const {
+int MidiClock::GetCurrentClockPulse() {
     return currentClockPulse;
 }
 
@@ -32,6 +32,11 @@ void MidiClock::WaitForNextClockPulse() {
     currentClockPulse++;
     auto waitTimePoint = absoluteStartTime + (millisecondsPerPulse * currentClockPulse);
     std::this_thread::sleep_until(waitTimePoint);
+}
+
+int MidiClock::GetClockPulseSinceStart() {
+    auto durationSinceStart = steady_clock::now() - absoluteStartTime;
+    return static_cast<int>(durationSinceStart / millisecondsPerPulse);
 }
 
 SequencePlaybackHandler::SequencePlaybackHandler() {
@@ -64,9 +69,23 @@ RecordingHandler::RecordingHandler() {
 
 void RecordingHandler::StartRecording() {
     recordingActive = true;
-    // start listening for events in device layer
+    midiClock.StartClock();
+    auto receiveNoteCallback = [this](std::array<int, 3> noteBytes) {
+        ReceiveNoteEvent(noteBytes);
+    };
+    playbackDevice.StartNoteListening(receiveNoteCallback);
 }
 
 void RecordingHandler::StopRecording() {
     recordingActive = false;
+}
+
+void RecordingHandler::ReceiveNoteEvent(const std::array<int, 3> receivedNoteBytes) {
+    auto currentClockPulse = midiClock.GetClockPulseSinceStart();
+    MidiEvent newEvent(currentClockPulse, receivedNoteBytes);
+    recordedEvents.push_back(newEvent);
+}
+
+std::vector<MidiEvent> RecordingHandler::GetRecordedEvents() {
+    return recordedEvents;
 }

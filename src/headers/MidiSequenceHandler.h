@@ -20,8 +20,9 @@ public:
     MidiClock();
     void SetBPM(float BPM);
     void StartClock();
-    int GetCurrentClockPulse() const;
     void WaitForNextClockPulse();
+    int GetCurrentClockPulse();
+    int GetClockPulseSinceStart();
 };
 
 class SequencePlaybackHandler {
@@ -46,5 +47,6 @@ public:
     RecordingHandler();
     void StartRecording();
     void StopRecording();
+    void ReceiveNoteEvent(std::array<int, 3> receivedNoteBytes);
     std::vector<MidiEvent> GetRecordedEvents();
 };

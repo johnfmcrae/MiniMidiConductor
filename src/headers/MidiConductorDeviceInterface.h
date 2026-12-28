@@ -28,7 +28,7 @@ public:
     std::string GetDeviceName();
     std::string GetPortName();
     void sendMessage(std::array<int, 3> noteBytes);
-    void StartNoteListening(std::function<void(std::array<int, 3>)> noteEventCallback);
+    void StartNoteListening(const std::function<void(std::array<int, 3>)>& noteEventCallback);
     // get available devices
     // get available ports
     // set device

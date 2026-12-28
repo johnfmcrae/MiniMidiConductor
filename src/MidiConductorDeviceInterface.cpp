@@ -10,6 +10,10 @@ MidiConductorDeviceInterface::MidiConductorDeviceInterface() {
     DeviceName = "NO DEVICE";
     PortName = "NO PORT";
     deviceID = -1;
+    auto defaultMidiInCallback = [](const libremidi::message& message) {
+        throw std::runtime_error("MIDI in callback not assigned");
+    };
+    midiIn.emplace(libremidi::input_configuration{ .on_message = defaultMidiInCallback });
 }
 
 void MidiConductorDeviceInterface::ConnectToDefaultPort() {
@@ -43,6 +47,20 @@ void MidiConductorDeviceInterface::sendMessage(std::array<int, 3> noteBytes) {
     midiOut.send_message(noteBytes[0], noteBytes[1], noteBytes[2]);
 }
 
-void MidiConductorDeviceInterface::StartNoteListening(std::function<void(std::array<int, 3>)> noteEventCallback) {
-
+void MidiConductorDeviceInterface::StartNoteListening(const std::function<void(std::array<int, 3>)>& noteEventCallback) {
+    auto noteEventAdapterCallback = [noteEventCallback](const libremidi::message& message) {
+        auto messageType = message.get_message_type();
+        if ((messageType == libremidi::message_type::NOTE_ON) || messageType == libremidi::message_type::NOTE_OFF) {
+            if (message.size() != 3)
+                return;
+            auto statusByte   = static_cast<int>(message.bytes[0]);
+            auto noteByte     = static_cast<int>(message.bytes[1]);
+            auto velocityByte = static_cast<int>(message.bytes[2]);
+            std::array<int, 3> byteArray = {statusByte, noteByte, velocityByte};
+            // need to mutex this callback I think
+            noteEventCallback(byteArray);
+        }
+    };
+    midiIn.emplace(libremidi::input_configuration{ .on_message = noteEventAdapterCallback });
+    midiIn->open_port(*libremidiInputPort);
 }

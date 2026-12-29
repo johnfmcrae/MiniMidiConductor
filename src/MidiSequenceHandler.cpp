@@ -3,7 +3,6 @@
 //
 #include "./headers/MidiSequenceHandler.h"
 #include <chrono>
-#include <ctime>
 
 using namespace std::chrono;
 using namespace std::chrono_literals;
@@ -81,8 +80,10 @@ void RecordingHandler::StopRecording() {
 
 void RecordingHandler::ReceiveNoteEvent(const std::array<int, 3> receivedNoteBytes) {
     auto currentClockPulse = midiClock.GetClockPulseSinceStart();
+    eventMutex.lock();
     MidiEvent newEvent(currentClockPulse, receivedNoteBytes);
     recordedEvents.push_back(newEvent);
+    eventMutex.unlock();
 }
 
 std::vector<MidiEvent> RecordingHandler::GetRecordedEvents() {

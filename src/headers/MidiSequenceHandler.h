@@ -7,6 +7,8 @@
 #include "../structs/MidiEvent.h"
 #include <vector>
 #include <chrono>
+#include <thread>
+#include <mutex>
 
 class MidiClock {
 private:
@@ -41,6 +43,7 @@ private:
     MidiClock midiClock;
     MidiConductorDeviceInterface playbackDevice;
     std::vector<MidiEvent> recordedEvents;
+    std::mutex eventMutex;
 
 public:
     RecordingHandler();

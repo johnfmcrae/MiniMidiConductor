@@ -66,6 +66,10 @@ RecordingHandler::RecordingHandler() {
     playbackDevice.ConnectToDefaultPort();
 }
 
+void RecordingHandler::SetBPM(float BPM) {
+    midiClock.SetBPM(BPM);
+}
+
 void RecordingHandler::StartRecording() {
     midiClock.StartClock();
     auto receiveNoteCallback = [this](std::array<int, 3> noteBytes) {

@@ -47,6 +47,7 @@ private:
 
 public:
     RecordingHandler();
+    void SetBPM(float BPM);
     void StartRecording();
     void StopRecording();
     void ReceiveNoteEvent(std::array<int, 3> receivedNoteBytes);

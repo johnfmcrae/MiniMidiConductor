@@ -12,4 +12,5 @@ void MidiConductorCLITests();
 
 void MidiConductorCLI();
 void MidiConductorTestsMenu();
+void RecordingToConsolePrintTest();
 

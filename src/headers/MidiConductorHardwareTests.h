@@ -36,3 +36,38 @@ void TestSequenceHandlerWithConstantLoop() {
     sequencePlaybackHandler.SetBPM(100);
     sequencePlaybackHandler.PlayCurrentSequence(testEvents);
 }
+
+class TestRecordingHandler {
+private:
+    RecordingHandler recordingHandler;
+public:
+    TestRecordingHandler() {
+        recordingHandler.SetBPM(100);
+    }
+    void TestStartRecording() {
+        recordingHandler.StartRecording();
+    }
+    void TestStopRecording() {
+        recordingHandler.StopRecording();
+    }
+    std::string GetprintableMidiEvents() {
+        std::string printableMidiEvents;
+        auto recordedEvents = recordingHandler.GetRecordedEvents();
+        if (recordedEvents.empty()) {
+            return "No events recorded";
+        }
+        int eventCount = 0;
+        for (auto midiEvent : recordedEvents) {
+            // example - Event 0: pulse: 20, control: 0x90, note: 60, velocity: 100
+            printableMidiEvents += "Event:  " + to_string(eventCount) + ": ";
+            printableMidiEvents += "pulse: " + to_string(midiEvent.pulse) + ", ";
+            printableMidiEvents += "control: " + to_string(midiEvent.noteBytes[0]) + ", ";
+            printableMidiEvents += "note: " + to_string(midiEvent.noteBytes[1]) + ", ";
+            printableMidiEvents += "velocity: " + to_string(midiEvent.noteBytes[2]) + "\n";
+            eventCount++;
+        }
+        return printableMidiEvents;
+    }
+};
+
+

@@ -58,7 +58,7 @@ void SequencePlaybackHandler::PlayCurrentSequence(std::vector<MidiEvent> midiPla
             midiClock.WaitForNextClockPulse();
             currentSequencerClockPulse = midiClock.GetCurrentClockPulse();
         }
-        playbackDevice.sendMessage(currentEvent.noteBytes);
+        playbackDevice.SendMessage(currentEvent.noteBytes);
     }
 }
 

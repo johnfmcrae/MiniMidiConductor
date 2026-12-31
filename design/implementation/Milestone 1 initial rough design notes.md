@@ -146,3 +146,11 @@ For this, I want:
 - Play it on a MIDI device, e.g. the Digitakt
 
 But the message should go through a MIDI interface layer first
+
+# December 31 Recap
+
+Not going to get through the whole list of deliverables. But, at this point I am through stages 1 to 3 of the build V2 order. Makes sense to follow the next steps at this point. I should also:
+
+- do some refactoring
+- write up a description of what is and isn't done at this point (and send to Liam)
+- possibly make a diagram for the above

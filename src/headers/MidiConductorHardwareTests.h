@@ -17,9 +17,9 @@ void TestDeviceInterfaceOnDefaultPort() {
     std::array<int, 3> noteOff = {0x80, 60, 0};
 
     for (auto i = 0; i < 8; i++) {
-        deviceInterface.sendMessage(noteOn);
+        deviceInterface.SendMessage(noteOn);
         std::this_thread::sleep_for(std::chrono::milliseconds(500));
-        deviceInterface.sendMessage(noteOff);
+        deviceInterface.SendMessage(noteOff);
     }
 }
 

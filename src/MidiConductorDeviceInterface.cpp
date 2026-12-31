@@ -47,7 +47,7 @@ std::string MidiConductorDeviceInterface::GetPortName() {
     return PortName;
 }
 
-void MidiConductorDeviceInterface::sendMessage(std::array<int, 3> noteBytes) {
+void MidiConductorDeviceInterface::SendMessage(std::array<int, 3> noteBytes) {
     midiOut.send_message(noteBytes[0], noteBytes[1], noteBytes[2]);
 }
 
@@ -61,7 +61,6 @@ void MidiConductorDeviceInterface::StartNoteListening(const std::function<void(s
             auto noteByte     = static_cast<int>(message.bytes[1]);
             auto velocityByte = static_cast<int>(message.bytes[2]);
             std::array<int, 3> byteArray = {statusByte, noteByte, velocityByte};
-            // need to mutex this callback I think
             noteEventCallback(byteArray);
         }
     };

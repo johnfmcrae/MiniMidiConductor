@@ -4,7 +4,6 @@
 
 #pragma once
 
-#include "../structs/MidiEvent.h"
 #include <libremidi/libremidi.hpp>
 #include <optional>
 #include <string>
@@ -28,11 +27,7 @@ public:
     void ConnectToDefaultPort();
     std::string GetDeviceName();
     std::string GetPortName();
-    void sendMessage(std::array<int, 3> noteBytes);
+    void SendMessage(std::array<int, 3> noteBytes);
     void StartNoteListening(const std::function<void(std::array<int, 3>)>& noteEventCallback);
     void StopNoteListening();
-    // get available devices
-    // get available ports
-    // set device
-    // set port
 };

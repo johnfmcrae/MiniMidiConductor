@@ -81,13 +81,14 @@ void MidiConductorTestsMenu() {
     cout << "1. Run TestDeviceInterfaceOnDefaultPort\n";
     cout << "2. Run TestSequenceHandlerWithConstantLoop\n";
     cout << "3. Run recording to console print test\n";
+    cout << "4. Run record and playback test\n";
     cout << endl;
     cout << "[x] exit\n";
     cout << endl;
 }
 
 void RecordingToConsolePrintTest() {
-    TestRecordingHandler testRecordingHandler;
+    TestMidiSequenceHandler testSequenceHandler;
     string userInput;
     cout << "-- Record Notes and Print in Console --\n";
     cout << "Start recording with [r], exit test with [x]\n";
@@ -99,15 +100,49 @@ void RecordingToConsolePrintTest() {
         try
         {
             if (userInput == "r" || userInput == "R") {
-                testRecordingHandler.TestStartRecording();
+                testSequenceHandler.TestStartRecording();
                 cout << "Recording started, stop recording with [s]\n";
                 cin >> userInput;
                 cout << endl;
                 if (userInput == "s" || userInput == "S") {
-                    testRecordingHandler.TestStopRecording();
+                    testSequenceHandler.TestStopRecording();
                     cout << "Recording stopped, events recorded:\n";
-                    cout << testRecordingHandler.GetprintableMidiEvents();
+                    cout << testSequenceHandler.GetPrintableMidiEvents();
                 }
+            }
+        }
+        catch (std::invalid_argument const &ex) {
+            std::cout << "Invalid input:" << ex.what() << endl;
+        }
+    }
+}
+
+void RecordAndPlaybackTest() {
+    TestMidiSequenceHandler testSequenceHandler;
+    string userInput;
+    cout << "-- Record Notes and Playback --\n";
+    while (!(userInput == "x" || userInput == "X")) {
+        cout << "Start recording with [r], exit test with [x]\n";
+        cin >> userInput;
+        cout << endl;
+        if (userInput == "x" || userInput == "X")
+            break;
+        try
+        {
+            if (userInput == "r" || userInput == "R") {
+                testSequenceHandler.TestStartRecording();
+                cout << "Recording started, stop recording with [s]\n";
+                cin >> userInput;
+                cout << endl;
+                if (userInput == "s" || userInput == "S") {
+                    testSequenceHandler.TestStopRecording();
+                    cout << "Recording stopped, events recorded:\n";
+                    cout << testSequenceHandler.GetPrintableMidiEvents();
+                }
+            }
+            cout << "Play recorded sequence with [p]\n";
+            if (userInput == "p" || userInput == "P") {
+                testSequenceHandler.PlayBackRecordedEvents();
             }
         }
         catch (std::invalid_argument const &ex) {

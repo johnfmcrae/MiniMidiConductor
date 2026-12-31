@@ -37,12 +37,16 @@ void TestSequenceHandlerWithConstantLoop() {
     sequencePlaybackHandler.PlayCurrentSequence(testEvents);
 }
 
-class TestRecordingHandler {
+class TestMidiSequenceHandler {
 private:
+    SequencePlaybackHandler sequencePlaybackHandler;
     RecordingHandler recordingHandler;
+    float BPM;
 public:
-    TestRecordingHandler() {
-        recordingHandler.SetBPM(100);
+    TestMidiSequenceHandler() {
+        BPM = 100;
+        recordingHandler.SetBPM(BPM);
+        sequencePlaybackHandler.SetBPM(BPM);
     }
     void TestStartRecording() {
         recordingHandler.StartRecording();
@@ -50,7 +54,14 @@ public:
     void TestStopRecording() {
         recordingHandler.StopRecording();
     }
-    std::string GetprintableMidiEvents() {
+    void PlayBackRecordedEvents() {
+        auto recordedEvents = recordingHandler.GetRecordedEvents();
+        if (recordedEvents.empty()) {
+            std::cout << "No events recorded";
+        }
+        sequencePlaybackHandler.PlayCurrentSequence(recordedEvents);
+    }
+    std::string GetPrintableMidiEvents() {
         std::string printableMidiEvents;
         auto recordedEvents = recordingHandler.GetRecordedEvents();
         if (recordedEvents.empty()) {
